@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi yil bilan!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a1628, #1a365d, #2d5a8c);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snowflakes */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1.5em;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1000;
+        }
+
+        .snowflake i {
+            color: white;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: clamp(18px, 3vw, 24px);
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1a365d;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .hero button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ffd700;
+            }
+
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 40px #ffd700, 0 0 60px #ffd700;
+            }
+        }
+
+        /* Greeting Section */
+        .greeting {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .greeting h2 {
+            font-size: clamp(32px, 5vw, 42px);
+            margin-bottom: 25px;
+            color: #ffd700;
+        }
+
+        .greeting p {
+            font-size: clamp(18px, 2.5vw, 22px);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .greeting .wishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .wish-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .wish-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .wish-card p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery h2 {
+            font-size: clamp(32px, 5vw, 42px);
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffd700;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-card .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .gallery-card p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 80px;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .greeting {
+                margin: 40px 20px;
+                padding: 40px 20px;
+            }
+
+            .gallery {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1><i class="fas fa-tree"></i> 2026 Yangi yil bilan! <i class="fas fa-gifts"></i></h1>
+        <p>Yangi imkoniyatlar, yangi maqsadlar, yangi orzular</p>
+        <button onclick="document.querySelector('.greeting').scrollIntoView({behavior: 'smooth'})">
+            Tabrikni o'qish
+        </button>
+    </header>
+
+    <!-- Greeting Section -->
+    <section class="greeting">
+        <h2><i class="fas fa-star"></i> Yangi yil tabrigi</h2>
+        <p>
+            Aziz do'stlar va oila a'zolari! 2026-yil sizlarga baxt, sog'lik, farovonlik va
+            muvaffaqiyatlar olib kelsin. Har bir kuningiz yorug' va quvonchli bo'lsin!
+        </p>
+        <p>
+            Yangi yil – yangi imkoniyatlar yili. Barcha orzularingiz amalga oshsin,
+            rejalaringiz muvaffaqiyatga erishsin!
+        </p>
+
+        <div class="wishes">
+            <div class="wish-card">
+                <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Sog'lik</h3>
+                <p>O'zingiz va yaqinlaringiz sog' bo'lsin</p>
+            </div>
+            <div class="wish-card">
+                <div class="icon"><i class="fas fa-trophy"></i></div>
+                <h3>Muvaffaqiyat</h3>
+                <p>Barcha ishlaringiz yutuqqa erishsin</p>
+            </div>
+            <div class="wish-card">
+                <div class="icon"><i class="fas fa-magic"></i></div>
+                <h3>Orzular</h3>
+                <p>Eng cherli orzularingiz ro'yobga chiqsin</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+        <h2><i class="fas fa-snowflake"></i> Yangi yil kayfiyati</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600" alt="Yangi yil bezaklari">
+                <div class="card-content">
+                    <h3><i class="fas fa-tree"></i> Archa bezash</h3>
+                    <p>Oilaviy an'analar va go'zal xotiralar</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=600" alt="Sovg'alar">
+                <div class="card-content">
+                    <h3><i class="fas fa-gift"></i> Sovg'alar</h3>
+                    <p>Yaqinlaringizni xursand qiling</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?w=600" alt="Bayram dasturxoni">
+                <div class="card-content">
+                    <h3><i class="fas fa-utensils"></i> Bayram dasturxoni</h3>
+                    <p>Mazali taomlar va shirinliklar</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=600" alt="Chiroqlar">
+                <div class="card-content">
+                    <h3><i class="fas fa-lightbulb"></i> Bayram chiroqlari</h3>
+                    <p>Yorug' va sehrli atmosfera</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600" alt="Oilaviy bayram">
+                <div class="card-content">
+                    <h3><i class="fas fa-users"></i> Oilaviy uchrashuv</h3>
+                    <p>Yaqinlar bilan birga bayram</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600" alt="Yangi yil kechasi">
+                <div class="card-content">
+                    <h3><i class="fas fa-moon"></i> Yangi yil kechasi</h3>
+                    <p>Unutilmas lahzalar va xotiralar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Junior IT Akademiyasi olimpiadasi uchun loyiha</p>
+        <p style="margin-top: 10px;"><i class="fas fa-tree"></i> Yangi yilingiz qutlug' bo'lsin! <i
+                class="fas fa-tree"></i></p>
+    </footer>
+
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const snowflakeCount = 50;
+            const body = document.body;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '<i class="fas fa-snowflake"></i>';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                body.appendChild(snowflake);
+            }
+        }
+
+        createSnowflakes();
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
